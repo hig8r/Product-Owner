@@ -23,10 +23,28 @@
 ## Repositório citado `[DOC]`
 `TribeMD/doctors-tribemd` — MD Explorer / Base de relacionamento, produção em `mdexplorer.tribemd.com`
 
-## Como destravar o acesso a código
-Um admin do `bipp.atlassian.net` conecta os repositórios do Bitbucket à busca de código do
-Atlassian. Feito isso, o Tech Lead passa a usar `searchCode`, `getCodeFile`, `scanCodeRepo`
-e `listCodeDirectory`, e esta página deixa de ser conceitual.
+## Diagnóstico do acesso a código — 08/12/2026
+
+Indexação **está ligada**: Admin → Conectores → Code context mostra o workspace Bitbucket
+`bippassistant` com status `Done`.
+
+Mas as duas famílias de operação se comportam de forma diferente:
+
+| Operação | Resultado | Leitura |
+|---|---|---|
+| `searchCode` (busca semântica) | `403 PERMISSION_DENIED — Requested cloud has no accessible search resources` | Bloqueado no nível do site |
+| `scanCodeRepo` (acesso direto) | `404 not_found — repository bippassistant/<nome>` | **Funciona.** O 404 é nome errado, não permissão |
+
+> A diferença importa: **leitura direta de repositório funciona**. Só a busca semântica está
+> barrada. Com os nomes corretos dos repositórios, o Tech Lead já consegue navegar e ler código
+> com `scanCodeRepo`, `listCodeDirectory` e `getCodeFile` — sem depender do `searchCode`.
+
+### O que falta
+1. **Nomes (slugs) dos repositórios** e o branch padrão de cada um.
+2. Confirmar se o código dos produtos do **TRIB** está no workspace `bippassistant` ou em outro.
+   `bippassistant` sugere TribeMD Assist, que é o projeto **BA** — fora do escopo do TRIB.
+   Se for outro workspace, ele também precisa aparecer em Code context com status `Done`.
+3. Para destravar o `searchCode`, verificar a licença/entitlement de busca do Rovo para o site.
 
 ## A preencher após a conexão
 - [ ] Lista de repositórios e o que cada um faz

@@ -46,6 +46,17 @@ cumprimento dos combinados · itens parados há mais de uma sprint.
 > ⚠️ Cards com label `registro-retroativo` ficam **fora** de toda métrica de entrega.
 > Eles registram trabalho que não aconteceu nesta sprint.
 
+## Varredura de épicos — no fechamento de toda sprint
+
+Leio `contexto/epicos.md` e verifico, entre os épicos marcados `epico-entrega`, quais ficaram
+com **todos os filhos e subtarefas concluídos e nenhum em `Blocked`**.
+
+Entrego a lista como **proposta de fechamento** para o Higor aprovar. Nunca fecho sozinho.
+Épico `epico-continuo` fica fora da varredura, sempre.
+
+> Isso é o que dá ao relatório trimestral uma **unidade contável de entrega**. Hoje não existe:
+> 78 épicos, nenhum concluído — e foi por isso que as 41 entregas de 2026 foram escolhidas a mão.
+
 ## Regras duras
 1. **Comparo com a Planning.** Review sem a promessa ao lado é só uma lista.
 2. **Toda contagem declara o que inclui.** Número de coluna acumulada não é "entregue na sprint".

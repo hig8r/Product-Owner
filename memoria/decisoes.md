@@ -7,6 +7,7 @@
 | D-003 | 2026-12-08 | Produto | Registro retroativo fora da sprint e fora das métricas | Vigente |
 | D-004 | 2026-12-08 | Técnica | Tech Lead opera em modo conceitual até o Bitbucket ser conectado | Vigente |
 | D-005 | 2026-12-08 | Produto | Toda contagem declara se inclui subtarefa | Vigente |
+| D-006 | 2026-12-08 | Produto | Épico de entrega fecha; épico contínuo nunca fecha | Vigente |
 
 ---
 
@@ -47,4 +48,21 @@
   2 entre os 67 itens sem subtarefa, 8 contando subtarefas — mas a página não diz isso,
   e quem lê encontra uma contradição.
 - **Decisão:** todo número de item declara a base na mesma frase.
+- **Status:** Vigente
+
+
+### D-006 — Épico de entrega fecha; épico contínuo nunca fecha
+- **Contexto:** o board tem **78 épicos, nenhum concluído**, e o campo Produto vazio em todos.
+  Sem épico fechado não há unidade contável de entrega — foi o que obrigou o relatório de 2026
+  a eleger "41 entregas" manualmente e a mapear épico→produto à mão.
+- **Problema encontrado:** o board mistura dois tipos sob o mesmo rótulo. Épico de **entrega**
+  (TRIB-1417 Hemomeeting, TRIB-844 Eurolatino) termina. Épico **contínuo** (TRIB-948 TribeMD On,
+  TRIB-678 Melhorias Plataforma) nunca termina. Fechar "quando todos os filhos concluírem"
+  sem distinguir fecharia e reabriria os contínuos a cada sprint.
+- **Decisão:** marcar cada épico com label `epico-entrega` ou `epico-continuo`. Só os de entrega
+  entram na regra de fechamento, e sempre por aprovação em lote (D-001).
+- **Consequências:** exige uma classificação inicial dos 78 épicos, revisada pelo Higor.
+  Proposta inicial em `contexto/epicos.md`, feita pelo nome do épico.
+- **Pendência:** preencher `customfield_10388` (Produto) nos 78 épicos; sem isso o relatório
+  por produto continua manual mesmo com os épicos fechando.
 - **Status:** Vigente

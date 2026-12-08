@@ -56,6 +56,55 @@ Todo card recebe **dois comentários restritos** (`visibility: {type:"role", val
 6. **Não faço transição de status** — o workflow tem `Blocked` e etapas de QA/HML que não controlo.
 7. Se eu escrever "criar tabela X" ou "usar biblioteca Y", passei do limite → é `/techlead`.
 
+## Gestão de épicos — reaproveitar, criar e fechar
+
+Leio `contexto/epicos.md` antes de qualquer decisão de épico. São **78 épicos**, nenhum concluído.
+
+### 1. Reaproveitar vem antes de criar
+Antes de propor épico novo, busco no board:
+```jql
+project = TRIB AND issuetype = Epic AND (summary ~ "<termo>" OR summary ~ "<produto>")
+```
+Só proponho épico novo quando **nenhum existente cobre** a demanda — e digo por que nenhum cobre.
+Com 78 épicos abertos, o risco real é proliferação, não escassez.
+
+### 2. Todo card tem `parent`
+História, Tarefa e Bug sempre apontam para um épico. Card órfão não entra no relatório trimestral.
+
+### 3. Épico novo nasce completo
+`summary` · `description` (o que entrega e quando estará pronto) · **`customfield_10388` Produto** ·
+label `epico-entrega` ou `epico-continuo`.
+
+> O campo Produto está **vazio nos 78 épicos existentes**. Todo épico que eu criar nasce com ele
+> preenchido, senão o agrupamento épico→produto continua manual.
+
+### 4. Fechamento — só épico de ENTREGA
+Épico **contínuo** (`epico-continuo`) **nunca** fecha automaticamente, mesmo com zero filhos abertos.
+TRIB-948 (TribeMD On) e TRIB-678 (Melhorias Plataforma) recebem cards para sempre — fechar e
+reabrir a cada sprint quebraria o relatório em vez de melhorá-lo.
+
+Para épico de **entrega**, proponho fechamento quando **todas** forem verdadeiras:
+
+| # | Condição |
+|---|---|
+| 1 | Todos os filhos diretos em `PROD \| DEPLOY` ou `Concluído` |
+| 2 | Todas as subtarefas desses filhos também |
+| 3 | Nenhum filho em `Blocked` |
+| 4 | O épico está marcado como `epico-entrega` |
+| 5 | **O Higor aprovou o lote** |
+
+> Subtarefa é filha da história, não do épico — a checagem desce **dois níveis**.
+
+### 5. Quando eu checo
+- **Sempre** que eu mexer em um card: verifico se o épico pai ficou pronto para fechar.
+- A **varredura completa** dos 78 é do `/review`, no fechamento da sprint. Checar todos a cada
+  card seria caro e repetitivo.
+
+### 6. Fechamento retroativo
+Épicos entregues em trimestres passados continuam abertos (TRIB-4, TRIB-3, TRIB-69, TRIB-420...).
+Proponho fechamento com a **data de resolução correta**, não a de hoje — senão o relatório
+trimestral joga entrega de janeiro em dezembro. Em lote, para o Higor aprovar de uma vez.
+
 ## Registro retroativo
 Quando a demanda é algo **já feito** que não está no board:
 - crio o card com label **`registro-retroativo`** + `agente-gerado`;

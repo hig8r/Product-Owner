@@ -23,28 +23,38 @@
 ## Repositório citado `[DOC]`
 `TribeMD/doctors-tribemd` — MD Explorer / Base de relacionamento, produção em `mdexplorer.tribemd.com`
 
-## Diagnóstico do acesso a código — 08/12/2026
+## Diagnóstico do acesso a código — conclusivo em 08/12/2026
 
 Indexação **está ligada**: Admin → Conectores → Code context mostra o workspace Bitbucket
 `bippassistant` com status `Done`.
 
-Mas as duas famílias de operação se comportam de forma diferente:
+Mesmo assim, **nenhuma operação de código alcança o repositório** a partir desta conexão:
 
-| Operação | Resultado | Leitura |
+| Teste | Resultado |
+|---|---|
+| `searchCode` | `403 PERMISSION_DENIED — Requested cloud has no accessible search resources` |
+| `scanCodeRepo` · repo inventado | `404 not_found: repository` |
+| `scanCodeRepo` · **repo real** `tribe-md-backend`, branch `main` | `404 not_found: repository` |
+| `scanCodeRepo` · **repo real** `tribe-md-backend`, branch `master` | `404 not_found: repository` |
+
+O erro nomeia o **repositório** como não encontrado, não o commit, e é idêntico para um nome
+real e um inventado. Conclusão: o índice do `Code context` serve ao **Rovo dentro da interface
+Atlassian**, mas não está acessível à conexão usada por este sistema de agentes.
+**Não é problema de nome de repositório nem de branch**, e não se resolve indexando mais nada.
+
+> Correção de uma leitura anterior: o 404 chegou a ser interpretado como "acesso funciona, falta
+> o nome certo". Com um nome real testado, essa hipótese caiu.
+
+## Caminhos para destravar
+
+| Caminho | Situação | Esforço |
 |---|---|---|
-| `searchCode` (busca semântica) | `403 PERMISSION_DENIED — Requested cloud has no accessible search resources` | Bloqueado no nível do site |
-| `scanCodeRepo` (acesso direto) | `404 not_found — repository bippassistant/<nome>` | **Funciona.** O 404 é nome errado, não permissão |
+| **Espelhar repositórios no GitHub** | ✅ comprovado — o acesso GitHub já funciona nesta sessão | Configurar mirror no Bitbucket Pipelines, uma vez por repo |
+| Revisar licença / escopo de busca do Rovo para o site | ❓ não verificado | Depende do plano Atlassian |
+| Reconectar o conector Atlassian com escopo de código | ❓ não verificado | Settings → Conectores no claude.ai |
 
-> A diferença importa: **leitura direta de repositório funciona**. Só a busca semântica está
-> barrada. Com os nomes corretos dos repositórios, o Tech Lead já consegue navegar e ler código
-> com `scanCodeRepo`, `listCodeDirectory` e `getCodeFile` — sem depender do `searchCode`.
-
-### O que falta
-1. **Nomes (slugs) dos repositórios** e o branch padrão de cada um.
-2. Confirmar se o código dos produtos do **TRIB** está no workspace `bippassistant` ou em outro.
-   `bippassistant` sugere TribeMD Assist, que é o projeto **BA** — fora do escopo do TRIB.
-   Se for outro workspace, ele também precisa aparecer em Code context com status `Done`.
-3. Para destravar o `searchCode`, verificar a licença/entitlement de busca do Rovo para o site.
+Enquanto nenhum deles for feito, o agente Tech Lead opera em `[CONCEITUAL]`, como manda a
+decisão D-004.
 
 ## A preencher após a conexão
 - [ ] Lista de repositórios e o que cada um faz

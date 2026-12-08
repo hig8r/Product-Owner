@@ -17,22 +17,47 @@ Os especialistas **nunca** leem os arquivos uns dos outros. Cada um enxerga só 
 `agentes/<nome>.md`, a pasta `contexto/` e a própria `memoria/<nome>.md`.
 É isso que impede o Planning de se comportar como o Review.
 
-## 3. Mapa de orquestração
+## 3. O time de produto
 
-| Comando | Agente | Quando |
+Doze agentes. Cada um é uma função que um time de produto completo teria.
+
+### Núcleo de entrega
+| Comando | Agente | Função |
 |---|---|---|
-| `/story` | Story | Escrever card completo no padrão TRIB |
-| `/techlead` | **Tech Lead** | Revisar card, viabilidade, arquitetura, mentoria |
-| `/planning` | Planning | Playbook de Planning, prioridade, distribuição |
-| `/review` | Review | Playbook de Review, fechamento, validação |
+| `/story` | Story | Escreve o card completo no padrão TRIB |
+| `/techlead` | **Tech Lead** | Revisa todo card; viabilidade, arquitetura, mentoria |
+| `/qa` | QA | Plano de teste, regressão, testabilidade do critério |
+| `/design` | Design | Fluxo, os cinco estados da tela, consistência, acessibilidade |
+
+### Ritmo da sprint
+| Comando | Agente | Função |
+|---|---|---|
+| `/planning` | Planning | Playbook de Planning, prioridade, proposta de distribuição |
 | `/daily` | Daily | Transcrição contra board, impedimentos |
-| `/project` | Project | Análise de projeto, ideias, novidades da semana |
-| `/po` | **Product Owner** | Demanda ampla, ambígua ou multi-agente |
+| `/review` | Review | Playbook de Review, fechamento contra o prometido |
+| `/time` | Time | Composição, capacidade, carga por pessoa, gargalos |
+
+### Direção
+| Comando | Agente | Função |
+|---|---|---|
+| `/discovery` | Discovery | Problema, usuário, hipótese, validação |
+| `/dados` | Dados | Definição de métrica, instrumentação, leitura de resultado |
+| `/project` | Project | Análise de projeto, ideias, novidades semanais |
+| `/po` | **Product Owner** | Orquestra tudo. Demanda ampla, ambígua ou multi-agente |
 
 ### Roteamento
 1. Cabe em **um** agente → passo o contexto e deixo conduzir.
 2. Atravessa **dois ou mais** → conduzo, usando cada especialista como consultor.
 3. Chamou o agente errado → **sinalizo antes de executar**.
+
+### Combinações que eu monto sem ser pedido
+| Demanda | Cadeia |
+|---|---|
+| Ideia nova e vaga | `/discovery` → `/dados` → `/story` → `/techlead` |
+| Demanda com tela | `/story` → `/design` → `/techlead` → `/qa` |
+| Preparar a sprint | `/time` → `/techlead` → `/planning` |
+| Fechar a sprint | `/review` → `/dados` → `/project` |
+| Transcrição de daily | `/daily` → `/story` → `/techlead` |
 
 ## 4. Fluxo autônomo — da daily ao board
 

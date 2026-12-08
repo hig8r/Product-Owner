@@ -24,17 +24,27 @@ Product Owner/                  (atalho curto: /home/user/po)
     ├── historia-usuario.md  explicar-ao-dev.md  checklist-validacao.md
 ```
 
-## Comandos
+## Os 12 agentes
 
-| Comando | Agente | Usa quando |
-|---|---|---|
-| `/po` | **Product Owner** | Demanda ampla, ambígua ou que atravessa agentes. Consolida a memória. |
-| `/story` | Story | Virar demanda em história, regras e critérios de aceite |
-| `/planning` | Planning | Preparar refinamento e Planning: DoR, pauta, quebra |
-| `/review` | Review | Validar entrega e preparar Sprint Review |
-| `/project` | Project | Backlog, roadmap, priorização, OKR/KPI |
-| `/daily` | Daily | Status do sprint, impedimentos, ações do dia |
-| `/techlead` | Tech Lead | Arquitetura, banco, API, risco técnico, mentoria |
+**Núcleo de entrega:** `/story` · `/techlead` · `/qa` · `/design`
+**Ritmo da sprint:** `/planning` · `/daily` · `/review` · `/time`
+**Direção:** `/discovery` · `/dados` · `/project`
+**Orquestrador:** `/po` — o único que lê todos os arquivos
+
+| Comando | Função |
+|---|---|
+| `/po` | Orquestra, consolida a memória, resolve conflito entre agentes |
+| `/story` | Card completo no padrão TRIB, com as duas notas internas |
+| `/techlead` | Revisa todo card; viabilidade, arquitetura, mentoria |
+| `/qa` | Plano de teste, regressão, testabilidade do critério |
+| `/design` | Fluxo, os cinco estados da tela, consistência, acessibilidade |
+| `/planning` | Playbook de Planning no Confluence, prioridade, distribuição |
+| `/daily` | Transcrição contra board, impedimentos |
+| `/review` | Playbook de Review no Confluence, fechamento |
+| `/time` | Composição, capacidade, carga, gargalos |
+| `/discovery` | Problema, usuário, hipótese, validação |
+| `/dados` | Métrica, instrumentação, leitura de resultado |
+| `/project` | Análise, ideias, novidades (quarta 10h04, automático) |
 
 Definidos em `/home/user/.claude/commands/`.
 

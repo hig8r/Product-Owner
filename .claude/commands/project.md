@@ -13,6 +13,7 @@ cat contexto/perfil.md
 cat contexto/produto.md
 cat contexto/processo.md
 cat contexto/stack.md
+cat contexto/confluence.md
 cat memoria/project.md
 ```
 

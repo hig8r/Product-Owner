@@ -11,6 +11,7 @@ Leia, **nesta ordem** (caminhos relativos à raiz do repositório):
 cat agentes/daily.md
 cat contexto/perfil.md
 cat contexto/processo.md
+cat contexto/jira.md
 cat memoria/daily.md
 ```
 

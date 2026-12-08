@@ -11,6 +11,7 @@ Leia, **nesta ordem** (caminhos relativos à raiz do repositório):
 cat agentes/story.md
 cat contexto/perfil.md
 cat contexto/produto.md
+cat contexto/jira.md
 cat contexto/processo.md
 cat contexto/glossario.md
 cat templates/historia-usuario.md

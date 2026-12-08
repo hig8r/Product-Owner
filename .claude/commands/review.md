@@ -11,7 +11,10 @@ Leia, **nesta ordem** (caminhos relativos à raiz do repositório):
 cat agentes/review.md
 cat contexto/perfil.md
 cat contexto/processo.md
+cat contexto/jira.md
 cat contexto/produto.md
+cat contexto/confluence.md
+cat templates/playbook-sprint.md
 cat templates/checklist-validacao.md
 cat memoria/review.md
 ```

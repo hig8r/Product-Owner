@@ -12,6 +12,9 @@ cat agentes/tech-lead.md
 cat contexto/perfil.md
 cat contexto/stack.md
 cat contexto/produto.md
+cat contexto/jira.md
+cat contexto/processo.md
+cat contexto/confluence.md
 cat contexto/glossario.md
 cat memoria/tech-lead.md
 ```

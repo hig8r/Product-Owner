@@ -66,3 +66,28 @@
 - **Pendência:** preencher `customfield_10388` (Produto) nos 78 épicos; sem isso o relatório
   por produto continua manual mesmo com os épicos fechando.
 - **Status:** Vigente
+
+
+### D-007 — Acesso ao código do Bitbucket: nenhuma credencial fica nesta sessão
+- **Contexto:** o agente Tech Lead só cumpre o papel que o Higor definiu ("conhecer o contexto
+  de código e validar se as histórias estão didáticas para os devs") se conseguir ler o código real.
+- **Testes executados (08/12/2026), com resultado:**
+  | Caminho | Resultado |
+  |---|---|
+  | Rovo Code context — `searchCode` | `403 PERMISSION_DENIED` — nenhum recurso de busca acessível |
+  | Rovo Code context — `scanCodeRepo` em `tribe-md-backend` (`main` e `master`) | `404 not_found: repository` |
+  | SSH `bitbucket.org:22` | conexão recusada |
+  | SSH `altssh.bitbucket.org:443` | porta abre; handshake devolve `HTTP/1.1 400 Bad Request` (proxy da sessão) |
+  | HTTPS `bitbucket.org` / `api.bitbucket.org` | 200 OK |
+  | `git clone https` de `tribe-md-backend` | chega ao Bitbucket, para em `could not read Username` |
+- **Causa raiz do SSH:** a sessão na nuvem só trafega HTTPS, reterminado no proxy. SSH não é HTTPS,
+  logo não sai daqui. Não é ajuste de configuração — é desenho do ambiente.
+  A chave `ed25519` foi gerada, testada, provada inútil para este fim e **removida**.
+- **Decisão do Higor:** não fornecer token de acesso do Bitbucket a esta sessão.
+- **Consequência direta:** o Tech Lead **permanece conceitual** nas sessões em nuvem.
+  Ele pode avaliar arquitetura, risco, didática e completude de história, mas **não pode afirmar
+  nada sobre o código real** — e não deve fingir que pode. Confirma e mantém D-004.
+- **Caminho alternativo vigente:** rodar os agentes na máquina do Higor (Claude Code já instalado,
+  v2.1.336), ao lado do clone local do Bitbucket. Ali o acesso ao código é o do próprio Higor,
+  sem credencial intermediária.
+- **Status:** Vigente
